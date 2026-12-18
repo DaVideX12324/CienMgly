@@ -114,6 +114,10 @@ script = ExtResource("1_script")
 rock_textures = Array[Texture2D]([SubResource("big_light"), SubResource("big_dark"), SubResource("cave_cracked"), SubResource("mid_light_a"), SubResource("mid_light_b"), SubResource("mid_light_c"), SubResource("mid_dark_a"), SubResource("mid_dark_b"), SubResource("mid_dark_c"), SubResource("mid_dark_d"), SubResource("cave_medium")])
 small_textures = Array[Texture2D]([SubResource("small_light_a"), SubResource("small_light_b"), SubResource("small_light_c"), SubResource("small_dark_a"), SubResource("small_dark_b"), SubResource("small_dark_c"), SubResource("small_dark_d"), SubResource("cave_small")])
 accent_textures = Array[Texture2D]([SubResource("grey_big"), SubResource("grey_mid"), SubResource("grey_small"), SubResource("cave_boulder")])
+big_per_cell = 0.4
+rocks_per_cell = 0.7
+smalls_per_cell = 0.9
+spacing = 0.5
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1734502392]
 shape = SubResource("body_shape")
