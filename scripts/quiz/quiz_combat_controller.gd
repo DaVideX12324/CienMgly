@@ -3822,6 +3822,17 @@ func _set_quiz_layout_active(active: bool, _animated: bool = true) -> void:
 			if _quiz_panel_controller and _quiz_panel_controller.quiz_panel:
 				if _quiz_panel_controller.quiz_panel.get_parent() != quiz_modal_vbox:
 					_quiz_panel_controller.quiz_panel.reparent(quiz_modal_vbox, false)
+				# Treść pytania i pasek czasu na górze okna modalnego (inaczej zostają w oknie logu / menu walki,
+				# ukrytych pod nakładką); z powrotem na miejsce wg opcji — _apply_question_position przy zamknięciu.
+				var question: Label = _quiz_panel_controller.question_label
+				if question and question.get_parent() != quiz_modal_vbox:
+					question.reparent(quiz_modal_vbox, false)
+				if question:
+					quiz_modal_vbox.move_child(question, 0)
+				if _timer_row and _timer_row.get_parent() != quiz_modal_vbox:
+					_timer_row.reparent(quiz_modal_vbox, false)
+				if _timer_row:
+					quiz_modal_vbox.move_child(_timer_row, 1)
 				if result_label and result_label.get_parent() != quiz_modal_vbox:
 					result_label.reparent(quiz_modal_vbox, false)
 				if _quiz_panel_controller.correct_answer_label and _quiz_panel_controller.correct_answer_label.get_parent() != quiz_modal_vbox:
@@ -3864,6 +3875,7 @@ func _set_quiz_layout_active(active: bool, _animated: bool = true) -> void:
 				_quiz_panel_controller.correct_answer_label.reparent(_top_home(), false)
 			if _quiz_panel_controller and _quiz_panel_controller.explanation_label and _quiz_panel_controller.explanation_label.get_parent() != _top_home():
 				_return_explanation_label_to_top()
+			_apply_question_position()  # pytanie i czas z okna modalnego z powrotem (log u góry / menu walki)
 
 		# Restore bottom bar layout
 		party_panel_container.visible = true
@@ -4457,9 +4469,12 @@ func _update_top_window() -> void:
 	elif not result_label.visible:
 		_last_logged = ""
 	var qpc = _quiz_panel_controller
-	var quiz_on: bool = qpc != null and qpc.quiz_panel.visible and not (quiz_modal_overlay and quiz_modal_overlay.visible)
-	qpc.question_label.visible = quiz_on
-	_timer_row.visible = quiz_on
+	var modal_on: bool = quiz_modal_overlay != null and quiz_modal_overlay.visible
+	var quiz_on: bool = qpc != null and qpc.quiz_panel.visible and not modal_on
+	# W oknie modalnym pytanie i czas są w nim (_set_quiz_layout_active) — widoczne razem z panelem quizu.
+	var question_on: bool = qpc != null and qpc.quiz_panel.visible
+	qpc.question_label.visible = question_on
+	_timer_row.visible = question_on
 	var help_on: bool = help_label != null and help_label.visible
 	_log_label.visible = not _log_lines.is_empty() and not help_on
 	var question_in_log: bool = qpc.question_label.get_parent() == _top_vbox  # opcja „Pytanie w walce”
