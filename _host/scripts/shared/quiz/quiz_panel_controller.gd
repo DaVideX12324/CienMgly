@@ -893,14 +893,16 @@ func _build_matching(question: Dictionary) -> void:
 
 func _show_correct_answer() -> void:
 	var qm := _get_quiz_manager()
-	var answer_text := ""
+	var text := ""
 	if qm and qm.has_method("get_correct_answer_text"):
-		answer_text = qm.get_correct_answer_text(_current_question)
+		text = qm.get_correct_answer_text(_current_question)  # już z przedrostkiem („Poprawne: …”, „Poprawna kolejność: …”)
 	else:
-		answer_text = str(_current_question.get("answer", ""))
-	if answer_text == "":
+		var answer := str(_current_question.get("answer", ""))
+		if answer != "":
+			text = _i18n_tf("host.quiz.correct_answer_revealed", {"answer": answer})
+	if text == "":
 		return
-	correct_answer_label.text = _i18n_tf("host.quiz.correct_answer_revealed", {"answer": answer_text})
+	correct_answer_label.text = text
 	correct_answer_label.visible = true
 
 

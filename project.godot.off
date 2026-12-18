@@ -16,7 +16,7 @@ config/name="Cień Mgły"
 config/description="Cień Mgły — edukacyjna gra RPG z quizami (moduł quiz_rpg Artefaktu Wiedzy uruchomiony samodzielnie)."
 config/version="0.9.15-beta"
 run/main_scene="uid://bieijadp3q7ni"
-config/features=PackedStringArray("4.7", "GL Compatibility")
+config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://_host/icon.svg"
 
 [autoload]
@@ -41,6 +41,7 @@ AudioService="*res://_host/autoloads/services/audio_service.gd"
 window/size/viewport_width=1920
 window/size/viewport_height=1080
 window/size/mode=2
+window/size/enable_toggle_fullscreen_shortcut=false
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
