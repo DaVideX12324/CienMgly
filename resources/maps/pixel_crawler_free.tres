@@ -26,6 +26,7 @@
 [ext_resource type="Texture2D" uid="uid://cbrjcvh8l4aba" path="res://assets/pixel_crawler/packs/free_pack_2.11/Pixel Crawler - Free Pack/Environment/Tilesets/Tiles.png" id="25_tex"]
 [ext_resource type="Texture2D" uid="uid://ba4uav5fvfipr" path="res://assets/pixel_crawler/packs/free_pack_2.11/Pixel Crawler - Free Pack/Environment/Tilesets/tall_grass.png" id="26_tex"]
 [ext_resource type="Texture2D" uid="uid://cogmh7nnbibja" path="res://assets/pixel_crawler/packs/free_pack_2.11/Pixel Crawler - Free Pack/Environment/Tilesets/Shadows_Full.png" id="27_tex"]
+[ext_resource type="Texture2D" uid="uid://5qq2nug254hh" path="res://assets/pixel_crawler/packs/free_pack_exterior_0.1/Pixel Crawler - Free Pack/Environment/Structures/Buildings/Interior/Interior_Walls_01.png" id="28_tex"]
 
 [sub_resource type="TileSetAtlasSource" id="Atlas_0"]
 resource_name = "Floors_Tiles"
@@ -15030,6 +15031,70 @@ texture = ExtResource("10_tex")
 6:17/0 = 0
 6:18/0 = 0
 
+[sub_resource type="TileSetAtlasSource" id="Atlas_27"]
+resource_name = "Roofs_Exterior"
+texture = ExtResource("28_tex")
+30:32/0 = 0
+30:32/0/y_sort_origin = 50
+31:32/next_alternative_id = 2
+31:32/0 = 0
+31:32/0/y_sort_origin = 50
+31:32/1 = 1
+31:32/1/texture_origin = Vector2i(0, 8)
+31:32/1/y_sort_origin = 50
+32:32/next_alternative_id = 2
+32:32/0 = 0
+32:32/0/y_sort_origin = 50
+32:32/1 = 1
+32:32/1/texture_origin = Vector2i(0, 8)
+32:32/1/y_sort_origin = 50
+33:32/0 = 0
+33:32/0/y_sort_origin = 50
+30:33/0 = 0
+30:33/0/y_sort_origin = 50
+31:33/next_alternative_id = 2
+31:33/0 = 0
+31:33/0/y_sort_origin = 50
+31:33/1 = 1
+31:33/1/texture_origin = Vector2i(0, 8)
+31:33/1/y_sort_origin = 50
+32:33/next_alternative_id = 2
+32:33/0 = 0
+32:33/0/y_sort_origin = 50
+32:33/1 = 1
+32:33/1/texture_origin = Vector2i(0, 8)
+32:33/1/y_sort_origin = 50
+33:33/0 = 0
+33:33/0/y_sort_origin = 50
+28:34/0 = 0
+28:34/0/y_sort_origin = 50
+30:34/0 = 0
+30:34/0/y_sort_origin = 50
+31:34/next_alternative_id = 2
+31:34/0 = 0
+31:34/0/y_sort_origin = 50
+31:34/1 = 1
+31:34/1/texture_origin = Vector2i(0, 8)
+31:34/1/y_sort_origin = 50
+32:34/next_alternative_id = 2
+32:34/0 = 0
+32:34/0/y_sort_origin = 50
+32:34/1 = 1
+32:34/1/texture_origin = Vector2i(0, 8)
+32:34/1/y_sort_origin = 50
+33:34/0 = 0
+33:34/0/y_sort_origin = 50
+35:34/0 = 0
+35:34/0/y_sort_origin = 50
+28:35/0 = 0
+28:35/0/y_sort_origin = 50
+30:35/0 = 0
+30:35/0/y_sort_origin = 50
+33:35/0 = 0
+33:35/0/y_sort_origin = 50
+35:35/0 = 0
+35:35/0/y_sort_origin = 50
+
 [resource]
 physics_layer_0/collision_layer = 4
 physics_layer_0/collision_mask = 3
@@ -15086,3 +15151,4 @@ sources/23 = SubResource("Atlas_23")
 sources/24 = SubResource("Atlas_24")
 sources/25 = SubResource("Atlas_25")
 sources/26 = SubResource("Atlas_26")
+sources/27 = SubResource("Atlas_27")
