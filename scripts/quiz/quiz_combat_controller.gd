@@ -63,6 +63,9 @@ const QUIZ_TYPES_SIMPLE := ["multiple_choice", "true_false"]
 const QUIZ_TYPES_COMPLEX := ["fill_text", "fill_tiles", "matching"]
 const COMPLEX_CHANCE_PER_TIER := 0.2
 const COMPLEX_CHANCE_MAX := 0.8
+## Pytania o bossa (tier 4+) trudniejsze: przedział trudności przesunięty w górę (_question_diff_range).
+const BOSS_TIER := 4
+const BOSS_DIFF_SHIFT := 1
 
 ## Wygląd i układ ekranu są w scenie (WYSIWYG) i w motywie QuizTheme.THEME_PATH; tutaj tylko to, co
 ## zależy od fazy tury. Szerokości okien dolnego pasa jako część szerokości ekranu.
@@ -943,10 +946,10 @@ func _ask_plan_question(enemy_index: int) -> bool:
 	phase = Phase.QUIZ
 	_set_action_buttons_enabled(false)
 	var allowed_types: Array = _get_combat_quiz_types(enemy_index)
-	if _should_auto_resolve_quiz(allowed_types):
+	if _should_auto_resolve_quiz(allowed_types, enemy_index):
 		return true
 	var qm := _get_quiz_manager()
-	var q: Dictionary = qm.start_quiz(quiz_id, _diff_range, 1, allowed_types) if qm and qm.has_method("start_quiz") else {}
+	var q: Dictionary = qm.start_quiz(quiz_id, _question_diff_range(enemy_index), 1, allowed_types) if qm and qm.has_method("start_quiz") else {}
 	if q.is_empty():
 		return true
 	if action_panel:
@@ -1444,7 +1447,7 @@ func _begin_action_quiz() -> void:
 		_resolve_action(true)
 		return
 	var qm := _get_quiz_manager()
-	var q: Dictionary = qm.start_quiz(quiz_id, _diff_range, 1, allowed_types) if qm and qm.has_method("start_quiz") else {}
+	var q: Dictionary = qm.start_quiz(quiz_id, _question_diff_range(), 1, allowed_types) if qm and qm.has_method("start_quiz") else {}
 	if q.is_empty():
 		_resolve_action(true)
 		return
@@ -1466,9 +1469,18 @@ func _get_combat_quiz_types(enemy_index := -1) -> Array:
 	if qm == null or not qm.has_method("get_questions"):
 		return first.duplicate()
 	for types: Array in [first, second]:
-		if not (qm.get_questions(quiz_id, _diff_range, 1, types) as Array).is_empty():
+		if not (qm.get_questions(quiz_id, _question_diff_range(enemy_index), 1, types) as Array).is_empty():
 			return types.duplicate()
 	return first.duplicate()
+
+
+## Przedział trudności pytania o danego przeciwnika: z DifficultyManagera (odpowiedzi gracza), przy bossie
+## (tier >= BOSS_TIER) o BOSS_DIFF_SHIFT wyżej. Brak trudniejszych pytań w zestawie — QuizService łagodzi filtr.
+func _question_diff_range(enemy_index := -1) -> Vector2i:
+	if _enemy_tier(enemy_index) < BOSS_TIER:
+		return _diff_range
+	var top := mini(_diff_range.y + BOSS_DIFF_SHIFT, 5)
+	return Vector2i(mini(_diff_range.x + BOSS_DIFF_SHIFT, top), top)
 
 
 static func _complex_chance(tier: int) -> float:
@@ -1495,11 +1507,11 @@ func _is_boss_encounter() -> bool:
 	return false
 
 
-func _should_auto_resolve_quiz(allowed_types: Array) -> bool:
+func _should_auto_resolve_quiz(allowed_types: Array, enemy_index := -1) -> bool:
 	if _is_quizless_mode_enabled():
 		return true
 	var qm := _get_quiz_manager()
-	var available_questions: Array = qm.get_questions(quiz_id, _diff_range, 1, allowed_types) if qm and qm.has_method("get_questions") else []
+	var available_questions: Array = qm.get_questions(quiz_id, _question_diff_range(enemy_index), 1, allowed_types) if qm and qm.has_method("get_questions") else []
 	return available_questions.is_empty()
 
 

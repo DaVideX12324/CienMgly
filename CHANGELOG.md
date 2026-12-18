@@ -23,6 +23,7 @@ w repo hosta (Artefakt Wiedzy). Plany są w roadmapie / zakresie inżynierki, ni
 - Ekonomia: wrogowie dają o połowę mniej dukatów (bossowie ×4 zamiast ×6).
 - Umiejętności bossów ×0,7 (było ×0,6); bossowie sekretnych pokoi na lv 7 (było 9).
 - Klik przycisków z motywu (Godot 4.8, host); przyciski naciskane z klawiatury przez menu (ekran śmierci / końca, menu główne, podpowiedzi samouczka) grają klik wprost.
+- Walka: pytania o bossa (tier 4+) o stopień trudniejsze — przedział trudności z odpowiedzi gracza przesunięty o 1 w górę (najwyżej 5; bez takich pytań w zestawie losowanie bierze dostępne).
 - Walka: wraca „Wyjście” pod „Ucieknij” — menu tylko z Opcjami i Zakończ grę (bez przedmiotów / umiejętności / ekwipunku, więc bez leczenia poza turą); czas pytania stoi, gdy menu jest otwarte.
 
 ### Naprawiono
