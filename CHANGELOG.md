@@ -24,6 +24,7 @@ w repo hosta (Artefakt Wiedzy). Plany są w roadmapie / zakresie inżynierki, ni
 - Umiejętności bossów ×0,7 (było ×0,6); bossowie sekretnych pokoi na lv 7 (było 9).
 
 ### Naprawiono
+- Edytor pytań: liczba pytań odmieniana („2 pytania” zamiast „2 pytań”), błąd JSON przy imporcie podaje linię od 1 (było „linia 0”).
 - Pytania: poprawna odpowiedź po błędzie miała podwójny przedrostek („Poprawna odpowiedź: Poprawne: …”).
 - Walka: znacznik celu nad wrogiem zostawał po wyjściu z wyboru celu (Esc).
 - Walka: po wejściu w listę umiejętności / przedmiotów gra potrafiła sama wyłączyć „UI walki na szerokość treści” (okno drużyny jest tam węższe, a sprawdzenie długości pasków brało to za za krótkie paski) — od tej chwili walka szła na całą szerokość ekranu.
