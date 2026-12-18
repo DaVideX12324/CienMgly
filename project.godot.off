@@ -19,6 +19,10 @@ run/main_scene="uid://bieijadp3q7ni"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://_host/icon.svg"
 
+[audio]
+
+buses/gui_theme_bus="SFX_UI"
+
 [autoload]
 
 UpdateService="*res://_host/autoloads/services/update_service.gd"

@@ -75,17 +75,31 @@ var _music_stream_cache: Dictionary = {}
 const PREFERENCES_PATH := "user://preferences.dat"
 
 
-## Dwa kliki w tym oknie = jeden (globalny klik przycisków + własny klik menu).
+## Dwa kliki w tym oknie = jeden (np. klik menu przy zatwierdzeniu i klik obsługi przycisku).
 const CLICK_DEDUPE_MS := 80
 var _last_click_ms := -1000
+## Typy kontrolek, którym motyw (Godot 4.8: dźwięki w Theme) gra klik przy naciśnięciu; podtypy (Button, CheckBox,
+## OptionButton, TextureButton…) dziedziczą z BaseButton. Na szynie SFX_UI (audio/buses/gui_theme_bus w project.godot).
+const THEME_CLICK_TYPES: Array[String] = ["BaseButton", "TabBar"]
+## Przycisk wciśnięty prawdziwym wejściem (mysz / klawisz): jego klik gra już motyw, więc ręczny klik z obsługi
+## tego naciśnięcia (play_sfx_by_name("click")) jest pomijany. button_down nie przychodzi przy emit_signal("pressed")
+## — przyciski „naciskane” z kodu dostają klik ręczny jak dotąd.
+var _held_button: WeakRef = null
+var _held_since_ms := 0
+const HELD_BUTTON_MAX_MS := 3000
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	# Klik przy każdym przycisku UI (podmenu bez własnego dźwięku); własne _play_click nie dublują (_last_click_ms).
+	_setup_theme_click()
 	get_tree().node_added.connect(func(n: Node) -> void:
 		if n is BaseButton:
-			(n as BaseButton).pressed.connect(func() -> void: play_sfx_by_name("click")))
+			var button := n as BaseButton
+			button.button_down.connect(func() -> void:
+				_held_button = weakref(button)
+				_held_since_ms = Time.get_ticks_msec())
+			# button_up przychodzi po pressed (Godot: BaseButton.on_action_event) — zwolnienie dopiero po obsłudze.
+			button.button_up.connect(func() -> void: (func() -> void: _held_button = null).call_deferred()))
 
 	_ensure_bus(BUS_MASTER)
 	_ensure_bus(BUS_MUSIC)
@@ -119,6 +133,23 @@ func _ready() -> void:
 
 func _ensure_bus(bus_name: String) -> int:
 	return ensure_bus(bus_name)
+
+
+## Klik przycisków z motywu domyślnego — działa też pod motywami modułów i scen (brakujący dźwięk bierze się stąd).
+func _setup_theme_click() -> void:
+	var stream := _get_sfx_stream("click")
+	if stream == null:
+		return
+	var theme := ThemeDB.get_default_theme()
+	for type in THEME_CLICK_TYPES:
+		theme.set_sound("pressed_sound", type, stream)
+
+
+## Ręczny klik w trakcie prawdziwego naciśnięcia przycisku — ten klik zagrał już motyw.
+func _theme_click_playing() -> bool:
+	if _held_button == null or Time.get_ticks_msec() - _held_since_ms > HELD_BUTTON_MAX_MS:
+		return false
+	return is_instance_valid(_held_button.get_ref())
 
 
 ## Szyna o nazwie (tworzy brakującą); grupy efektów (SFX_*) zawsze wysyłają do SFX. Używa też SettingsService.
@@ -228,6 +259,8 @@ var _sfx_stream_cache: Dictionary = {}
 ## bus: szyna wprost (np. BUS_SFX_UI dla monety w sklepie); pusta — grupa z SFX_NAME_BUS, inaczej SFX.
 func play_sfx_by_name(sfx_name: String, volume_db: float = 0.0, pitch_scale: float = 1.0, bus: String = "") -> void:
 	if sfx_name == "click":
+		if _theme_click_playing():
+			return
 		var now := Time.get_ticks_msec()
 		if now - _last_click_ms < CLICK_DEDUPE_MS:
 			return

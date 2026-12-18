@@ -87,6 +87,9 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
 		_close("")
 	elif event.is_action_pressed("ui_accept"):
+		var audio := get_node_or_null("/root/AudioService")
+		if audio:
+			audio.play_sfx_by_name("click")  # naciśnięcie z kodu — klik z motywu gra tylko przy prawdziwym wciśnięciu
 		buttons[i].pressed.emit()
 	elif event.is_action_pressed("ui_right") or event.is_action_pressed("ui_down"):
 		buttons[(i + 1) % buttons.size()].grab_focus()

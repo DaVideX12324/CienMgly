@@ -342,6 +342,7 @@ func _handle_menu_input(event: InputEvent) -> void:
 		var btn := _menu_buttons[_cursor]
 		if btn.disabled:
 			return
+		_play_click()  # naciśnięcie z kodu — klik z motywu gra tylko przy prawdziwym wciśnięciu
 		btn.pressed.emit()
 	else:
 		return

@@ -98,6 +98,7 @@ func _input(event: InputEvent) -> void:
 		_click()
 	elif event.is_action_pressed("ui_accept") or event.is_action_pressed("interact"):
 		if not _buttons[_selected].disabled:
+			_click()  # naciśnięcie z kodu — klik z motywu gra tylko przy prawdziwym wciśnięciu
 			_buttons[_selected].pressed.emit()
 
 
