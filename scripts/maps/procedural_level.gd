@@ -310,8 +310,7 @@ func _default_enemy_paths() -> Array:
 		]
 	return [
 		QuizRpgPaths.path("scenes/enemies/bandit_1.tscn"),
-		QuizRpgPaths.path("scenes/enemies/ork_1.tscn"),
-		QuizRpgPaths.path("scenes/enemies/knowledge_guardian.tscn")
+		QuizRpgPaths.path("scenes/enemies/ork_1.tscn")
 	]
 
 
