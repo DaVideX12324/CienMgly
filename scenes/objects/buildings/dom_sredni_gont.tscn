@@ -40,13 +40,13 @@ tile_set = ExtResource("1_y55qg")
 [node name="Chimney" type="TileMapLayer" parent="Tilesets" unique_id=296837337]
 y_sort_enabled = true
 position = Vector2(0, -12)
-tile_map_data = PackedByteArray("AAAAAPj/CwAAABQAAAAAAPn/CwAAABUAAAAAAPr/CwAAABYAAAAAAPv/CwAAABcAAAABAPj/CwABABQAAAABAPn/CwABABUAAAABAPr/CwABABYAAAABAPv/CwABABcAAAA=")
+tile_map_data = PackedByteArray("AAAAAPj/GwAaACMAAAAAAPn/GwAaACQAAAAAAPr/GwAaACUAAAAAAPv///////////8BAPj/GwAbACMAAAABAPn/GwAbACQAAAABAPr/GwAbACUAAAABAPv///////////8AAPb/GwAaACEAAAABAPb/GwAbACEAAAAAAPf/GwAaACIAAAABAPf/GwAbACIAAAA=")
 tile_set = ExtResource("1_y55qg")
 
 [node name="ChimneyRoof" type="TileMapLayer" parent="Tilesets/Chimney" unique_id=2095573291]
 z_index = 1
 y_sort_enabled = true
-tile_map_data = PackedByteArray("AAAAAPv/GwAfACEAAAABAPv/GwAeACEAAAA=")
+tile_map_data = PackedByteArray("AAAAAPv///////////8BAPv///////////8=")
 tile_set = ExtResource("1_y55qg")
 
 [node name="BaseCollision" type="CollisionPolygon2D" parent="." unique_id=440252729]
