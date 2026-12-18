@@ -32,6 +32,13 @@ var _qp  # QuizPanelController
 @onready var progress_label: Label = $Window/Margin/CommandVBox/ProgressRow/ProgressLabel
 @onready var _timer_row: Control = $Window/Margin/CommandVBox/TimerRow
 @onready var _result_label: Label = $Window/Margin/CommandVBox/ResultLabel
+@onready var _window: Control = $Window
+@onready var _explanation_scroll: ScrollContainer = $Window/Margin/CommandVBox/ExplanationScroll
+@onready var _explanation_label: Label = $Window/Margin/CommandVBox/ExplanationScroll/ExplanationLabel
+## Szerokość okna ze sceny (offset_right - offset_left); szersze tylko, gdy wyjaśnienie się nie mieści w pionie.
+@onready var _base_half_width: float = _window.offset_right
+## Odstęp okna od krawędzi ekranu (w pikselach UI, przed skalą warstwy).
+const SCREEN_MARGIN := 16.0
 
 # Singletony
 var _ps: Node   # PlayerStats
@@ -68,8 +75,10 @@ func _ready() -> void:
 		"timer_bar": $Window/Margin/CommandVBox/TimerRow/TimerBar,
 		"result_label": _result_label,
 		"correct_answer_label": $Window/Margin/CommandVBox/CorrectAnswerLabel,
-		"explanation_label": $Window/Margin/CommandVBox/ExplanationLabel,
+		"explanation_label": _explanation_label,
 	})
+	# Przewijanie wyjaśnienia widoczne razem z nim (pokazuje / chowa je QuizPanelController).
+	_explanation_label.visibility_changed.connect(func() -> void: _explanation_scroll.visible = _explanation_label.visible)
 	QuizTheme.apply_feedback_settings(_qp)  # opcje modułu: wyjaśnienia i czekanie na Enter / klik
 	_qp.answered.connect(_on_answered)
 	_qp.show_index_prefix = false
@@ -108,6 +117,44 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if _qp:
 		_qp.tick(delta)
+	_fit_window_to_screen()
+
+
+## Długie wyjaśnienie przy dużej skali UI: okno najpierw szersze (mniej linii), a gdy i tak wyjeżdża poza ekran,
+## wyjaśnienie dostaje tyle wysokości, ile zostało, i przewija się (kółko myszy). Bez wyjaśnienia — szerokość ze sceny.
+func _fit_window_to_screen() -> void:
+	var screen_h: float = size.y - SCREEN_MARGIN * 2.0
+	var explanation_on := _explanation_label.visible
+	var half := _base_half_width
+	if explanation_on:
+		half = maxf(_base_half_width, (size.x - SCREEN_MARGIN * 2.0) / 2.0) if _window_height(_base_half_width) > screen_h else _base_half_width
+	if not is_equal_approx(_window.offset_right, half):
+		_window.offset_left = -half
+		_window.offset_right = half
+	var scroll_h := 0.0
+	if explanation_on:
+		var label_h: float = _explanation_label.get_combined_minimum_size().y
+		var other_h: float = _window.get_combined_minimum_size().y - _explanation_scroll.custom_minimum_size.y
+		scroll_h = clampf(screen_h - other_h, 0.0, label_h)
+	if not is_equal_approx(_explanation_scroll.custom_minimum_size.y, scroll_h):
+		_explanation_scroll.custom_minimum_size.y = scroll_h
+	# Wysokość okna = jego minimum, na środku ekranu (samo z siebie okno tylko rośnie, po schowaniu wyjaśnienia
+	# zostałoby wysokie).
+	var half_h: float = _window.get_combined_minimum_size().y / 2.0
+	if not is_equal_approx(_window.offset_bottom, half_h):
+		_window.offset_top = -half_h
+		_window.offset_bottom = half_h
+
+
+## Wysokość okna z całym wyjaśnieniem przy danej połowie szerokości (szacunek: wysokość linii × liczba linii przy
+## obecnej szerokości etykiety, przeliczona proporcjonalnie na nową szerokość).
+func _window_height(half: float) -> float:
+	var other_h: float = _window.get_combined_minimum_size().y - _explanation_scroll.custom_minimum_size.y
+	var label_w: float = maxf(_explanation_label.size.x, 1.0)
+	var label_h: float = _explanation_label.get_combined_minimum_size().y
+	var current_half: float = _window.offset_right
+	var new_label_w: float = label_w + (half - current_half) * 2.0
+	return other_h + label_h * label_w / maxf(new_label_w, 1.0)
 
 
 func trigger_instant_win() -> void:
