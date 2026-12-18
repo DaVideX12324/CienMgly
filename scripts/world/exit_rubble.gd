@@ -40,6 +40,8 @@ const DIRECTIONS := {"N": Vector2(0, -1), "E": Vector2(1, 0), "S": Vector2(0, 1)
 var _last_message_msec := -MESSAGE_COOLDOWN_MSEC
 var _collapsing := false
 var _placed: Array = []  # [punkt, promień] postawionych elementów (odstępy w setup)
+## Najniższy punkt sortowania (y-sort) elementów: niżej leżące rysują się pod ścianą, która zasłania dolny rząd schodów W / E.
+var _sort_limit_y := INF
 
 
 func _ready() -> void:
@@ -58,6 +60,8 @@ func setup(stairs_rect: Rect2, direction: String, seed_value: int, visual_rect :
 		visual_rect = Rect2(-stairs_rect.size / 2.0, stairs_rect.size)
 	var local_rect := visual_rect
 	_dust.position = local_rect.get_center()
+	var body_bottom := stairs_rect.size.y / 2.0
+	_sort_limit_y = body_bottom - 1.0 if local_rect.end.y > body_bottom else INF
 	var toward_room: Vector2 = -DIRECTIONS.get(direction, Vector2(0, -1))
 
 	var body_shape := RectangleShape2D.new()
@@ -134,13 +138,18 @@ func _pick_small(rng: RandomNumberGenerator) -> Texture2D:
 	return small_textures[rng.randi_range(0, small_textures.size() - 1)]
 
 
-## Element jako Sprite2D z punktem odniesienia u podstawy (y-sort z graczem).
+## Element jako Sprite2D z punktem odniesienia u podstawy (y-sort z graczem). Poniżej _sort_limit_y punkt odniesienia
+## podnosi się do limitu, a obrazek zostaje na miejscu (offset) — element rysuje się pod ścianą przed schodami.
 func _add_rock(texture: Texture2D, point: Vector2, rng: RandomNumberGenerator) -> void:
 	var sprite := Sprite2D.new()
 	sprite.texture = texture
 	sprite.offset = Vector2(0, -texture.get_height() / 2.0 + 2)
 	sprite.flip_h = rng.randf() < 0.5
-	sprite.position = point.round()
+	point = point.round()
+	if point.y > _sort_limit_y:
+		sprite.offset.y += point.y - _sort_limit_y
+		point.y = _sort_limit_y
+	sprite.position = point
 	_rocks.add_child(sprite)
 
 
