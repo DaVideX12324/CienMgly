@@ -1,7 +1,6 @@
 [gd_scene format=4 uid="uid://ckxhf2hjjemjw"]
 
 [ext_resource type="TileSet" uid="uid://c273qhq1dnqgr" path="res://modules/quiz_rpg/resources/maps/pixel_crawler_free.tres" id="1_d6a3d"]
-[ext_resource type="Script" path="res://modules/quiz_rpg/scripts/maps/level_music.gd" id="lm_music"]
 [ext_resource type="PackedScene" path="res://modules/quiz_rpg/scenes/npc/companion_npc.tscn" id="2_71fwf"]
 [ext_resource type="Material" uid="uid://suegyf210usi" path="res://assets/scratch_desert_town/assets/shaders/desert_town/desert_town.tres" id="3_n460d"]
 [ext_resource type="Script" uid="uid://tdvmcq60klkr" path="res://assets/scratch_desert_town/scripts/level/tall_grass.gd" id="4_wkyqv"]
@@ -15,8 +14,8 @@
 [ext_resource type="PackedScene" uid="uid://blhdns0w5452s" path="res://modules/quiz_rpg/scenes/objects/pixel_crawler/props/training_dummy.tscn" id="16_dummy"]
 [ext_resource type="PackedScene" uid="uid://cxu3b8dryahxk" path="res://modules/quiz_rpg/scenes/objects/pixel_crawler/props/training_dummy_spin.tscn" id="16_dummyspin"]
 [ext_resource type="PackedScene" path="res://modules/quiz_rpg/scenes/objects/pixel_crawler/props/scarecrow.tscn" id="16_uicu5"]
-[ext_resource type="PackedScene" path="res://modules/quiz_rpg/scenes/objects/pixel_crawler/props/deska_ukos.tscn" id="17_vp02q"]
-[ext_resource type="PackedScene" path="res://modules/quiz_rpg/scenes/objects/pixel_crawler/props/deska.tscn" id="18_xkhol"]
+[ext_resource type="PackedScene" uid="uid://wknrjkfhophg" path="res://modules/quiz_rpg/scenes/objects/pixel_crawler/props/deska_ukos.tscn" id="17_vp02q"]
+[ext_resource type="PackedScene" uid="uid://bmiyq4xirl2k4" path="res://modules/quiz_rpg/scenes/objects/pixel_crawler/props/deska.tscn" id="18_xkhol"]
 [ext_resource type="PackedScene" path="res://modules/quiz_rpg/scenes/objects/pixel_crawler/props/worek_pelny.tscn" id="19_3m601"]
 [ext_resource type="PackedScene" path="res://modules/quiz_rpg/scenes/objects/pixel_crawler/props/lopata.tscn" id="20_bstwc"]
 [ext_resource type="PackedScene" path="res://modules/quiz_rpg/scenes/objects/pixel_crawler/props/szczatki.tscn" id="21_7bvwi"]
@@ -55,8 +54,8 @@
 [ext_resource type="PackedScene" path="res://modules/quiz_rpg/scenes/objects/pixel_crawler/banners/banner_post_herb_zielony.tscn" id="80_xlvth"]
 [ext_resource type="PackedScene" path="res://modules/quiz_rpg/scenes/objects/pixel_crawler/props/tablica_menu.tscn" id="81_mlrkn"]
 [ext_resource type="PackedScene" path="res://modules/quiz_rpg/scenes/objects/pixel_crawler/props/drogowskaz.tscn" id="82_oqpxl"]
-[ext_resource type="PackedScene" path="res://modules/quiz_rpg/scenes/objects/closed_chest_tutorial.tscn" id="83_a4s3p"]
-[ext_resource type="Resource" path="res://modules/quiz_rpg/resources/loot/town_chests.tres" id="83_townloot"]
+[ext_resource type="PackedScene" uid="uid://eq0y6pmpl2vc" path="res://modules/quiz_rpg/scenes/objects/closed_chest_tutorial.tscn" id="83_a4s3p"]
+[ext_resource type="Resource" uid="uid://def0eajv7bcu0" path="res://modules/quiz_rpg/resources/loot/town_chests.tres" id="83_townloot"]
 [ext_resource type="PackedScene" path="res://modules/quiz_rpg/scenes/objects/pixel_crawler/props/bal.tscn" id="84_nma14"]
 [ext_resource type="PackedScene" uid="uid://ca3vl8ypqmw3i" path="res://modules/quiz_rpg/scenes/objects/pixel_crawler/props/tablica_ogloszen.tscn" id="85_u7pdi"]
 [ext_resource type="PackedScene" uid="uid://cd10dxevnubxm" path="res://assets/scratch_desert_town/scenes/levels/desert_town_plants.tscn" id="86_t6wt0"]
@@ -73,6 +72,7 @@
 [ext_resource type="PackedScene" uid="uid://dxpco76qsuxxj" path="res://modules/quiz_rpg/scenes/objects/buildings/dom_wysoki.tscn" id="b_6"]
 [ext_resource type="PackedScene" uid="uid://biggnd8w2l4ro" path="res://modules/quiz_rpg/scenes/objects/sewer_grate.tscn" id="grate_scene"]
 [ext_resource type="Script" uid="uid://6lqqncf8ddfy" path="res://modules/quiz_rpg/scripts/maps/handmade_level.gd" id="h_level"]
+[ext_resource type="Script" uid="uid://dg06io8iebbb6" path="res://modules/quiz_rpg/scripts/maps/level_music.gd" id="lm_music"]
 [ext_resource type="PackedScene" path="res://modules/quiz_rpg/scenes/objects/pixel_crawler/bushes/bush_green_medium.tscn" id="t_1"]
 [ext_resource type="PackedScene" path="res://modules/quiz_rpg/scenes/objects/pixel_crawler/bushes/bush_green_small.tscn" id="t_2"]
 [ext_resource type="PackedScene" uid="uid://ctj5t77qn434i" path="res://modules/quiz_rpg/scenes/objects/pixel_crawler/bushes/bush_olive_small.tscn" id="t_3"]
@@ -109,9 +109,9 @@ radius = 25.0
 y_sort_enabled = true
 script = ExtResource("h_level")
 next_level_path = "res://modules/quiz_rpg/scenes/maps/levels/sewer.tscn"
+previous_level_path = "res://modules/quiz_rpg/scenes/maps/levels/cave.tscn"
 next_required_flag = "boss:cave_return"
 next_locked_key = "gate.sewer_locked"
-previous_level_path = "res://modules/quiz_rpg/scenes/maps/levels/cave.tscn"
 exit_edge = 2
 music_track = "desert_town"
 arrival_scene_spawn = "Cave-Town"
@@ -1555,23 +1555,20 @@ position = Vector2(320, 339)
 [node name="Chest_Sand_1" parent="Object Layer PC/Big_Objects" unique_id=829497094 instance=ExtResource("83_a4s3p")]
 position = Vector2(164, 894)
 
-[node name="Chest" parent="Object Layer PC/Big_Objects/Chest_Sand_1"]
+[node name="Chest" parent="Object Layer PC/Big_Objects/Chest_Sand_1" index="1"]
 loot_data = ExtResource("83_townloot")
-tier = 1
 
 [node name="Chest_Sand_2" parent="Object Layer PC/Big_Objects" unique_id=2041715844 instance=ExtResource("83_a4s3p")]
 position = Vector2(1169, 498)
 
-[node name="Chest" parent="Object Layer PC/Big_Objects/Chest_Sand_2"]
+[node name="Chest" parent="Object Layer PC/Big_Objects/Chest_Sand_2" index="1"]
 loot_data = ExtResource("83_townloot")
-tier = 1
 
 [node name="Chest_Sand_3" parent="Object Layer PC/Big_Objects" unique_id=780064552 instance=ExtResource("83_a4s3p")]
 position = Vector2(478, 1201)
 
-[node name="Chest" parent="Object Layer PC/Big_Objects/Chest_Sand_3"]
+[node name="Chest" parent="Object Layer PC/Big_Objects/Chest_Sand_3" index="1"]
 loot_data = ExtResource("83_townloot")
-tier = 1
 
 [node name="Logs_Sand_2" parent="Object Layer PC/Big_Objects" unique_id=1000855882 instance=ExtResource("84_nma14")]
 position = Vector2(472, 521)
@@ -1589,7 +1586,7 @@ position = Vector2(930, 162)
 farewell = PackedStringArray()
 
 [node name="Kastor_Platnerz" parent="Object Layer PC/Npcs" unique_id=255580818 instance=ExtResource("88_mxgio")]
-position = Vector2(732, 164)
+position = Vector2(734, 169)
 farewell = PackedStringArray()
 
 [node name="Greta_Karczmarka" parent="Object Layer PC/Npcs" unique_id=2062128534 instance=ExtResource("89_qcig2")]
@@ -1673,11 +1670,9 @@ shape = SubResource("CircleShape2D_vk0i2")
 [node name="SewerGrate" parent="." unique_id=1580447213 instance=ExtResource("grate_scene")]
 position = Vector2(873, 1175)
 
-[editable path="Object Layer PC/Big_Objects/Chest_Sand_1"]
-
-[editable path="Object Layer PC/Big_Objects/Chest_Sand_2"]
-
-[editable path="Object Layer PC/Big_Objects/Chest_Sand_3"]
-
-[node name="LevelMusic" type="Node" parent="."]
+[node name="LevelMusic" type="Node" parent="." unique_id=369079058]
 script = ExtResource("lm_music")
+
+[editable path="Object Layer PC/Big_Objects/Chest_Sand_1"]
+[editable path="Object Layer PC/Big_Objects/Chest_Sand_2"]
+[editable path="Object Layer PC/Big_Objects/Chest_Sand_3"]
