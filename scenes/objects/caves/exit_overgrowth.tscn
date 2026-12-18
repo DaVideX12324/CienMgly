@@ -1,0 +1,127 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://modules/quiz_rpg/scripts/world/exit_rubble.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://bmfq0nk13gkx1" path="res://assets/pixel_crawler/environments/cave/Assets/Props.png" id="2_props"]
+[ext_resource type="Texture2D" uid="uid://07y6clqgwkss" path="res://assets/pixel_crawler/environments/cave/Assets/Tiles.png" id="3_cave"]
+
+[sub_resource type="AtlasTexture" id="purple_a"]
+atlas = ExtResource("2_props")
+region = Rect2(291, 3, 27, 28)
+
+[sub_resource type="AtlasTexture" id="purple_b"]
+atlas = ExtResource("2_props")
+region = Rect2(322, 2, 27, 28)
+
+[sub_resource type="AtlasTexture" id="purple_icicles_a"]
+atlas = ExtResource("2_props")
+region = Rect2(291, 35, 27, 28)
+
+[sub_resource type="AtlasTexture" id="purple_icicles_b"]
+atlas = ExtResource("2_props")
+region = Rect2(322, 34, 27, 28)
+
+[sub_resource type="AtlasTexture" id="purple_small"]
+atlas = ExtResource("2_props")
+region = Rect2(358, 4, 20, 26)
+
+[sub_resource type="AtlasTexture" id="purple_small_icicles"]
+atlas = ExtResource("2_props")
+region = Rect2(358, 36, 20, 26)
+
+[sub_resource type="AtlasTexture" id="brown_big"]
+atlas = ExtResource("3_cave")
+region = Rect2(258, 3, 11, 11)
+
+[sub_resource type="AtlasTexture" id="purple_tiny_a"]
+atlas = ExtResource("2_props")
+region = Rect2(291, 68, 10, 11)
+
+[sub_resource type="AtlasTexture" id="purple_tiny_b"]
+atlas = ExtResource("2_props")
+region = Rect2(307, 68, 10, 11)
+
+[sub_resource type="AtlasTexture" id="purple_tiny_c"]
+atlas = ExtResource("2_props")
+region = Rect2(257, 64, 14, 16)
+
+[sub_resource type="AtlasTexture" id="brown_medium"]
+atlas = ExtResource("3_cave")
+region = Rect2(259, 20, 9, 9)
+
+[sub_resource type="AtlasTexture" id="brown_small"]
+atlas = ExtResource("3_cave")
+region = Rect2(260, 37, 7, 7)
+
+[sub_resource type="AtlasTexture" id="brown_tiny"]
+atlas = ExtResource("3_cave")
+region = Rect2(261, 54, 5, 5)
+
+[sub_resource type="AtlasTexture" id="glow_plant"]
+atlas = ExtResource("3_cave")
+region = Rect2(240, 0, 13, 32)
+
+[sub_resource type="AtlasTexture" id="glow_sprout"]
+atlas = ExtResource("3_cave")
+region = Rect2(229, 19, 7, 10)
+
+[sub_resource type="RectangleShape2D" id="body_shape"]
+size = Vector2(48, 48)
+
+[sub_resource type="RectangleShape2D" id="warn_shape"]
+size = Vector2(72, 72)
+
+[sub_resource type="Gradient" id="spore_gradient"]
+offsets = PackedFloat32Array(0, 0.25, 1)
+colors = PackedColorArray(0.62, 0.45, 0.85, 0, 0.62, 0.45, 0.85, 0.7, 0.45, 0.35, 0.6, 0)
+
+[node name="ExitOvergrowth" type="StaticBody2D" unique_id=1734502401]
+y_sort_enabled = true
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("1_script")
+rock_textures = Array[Texture2D]([SubResource("purple_a"), SubResource("purple_icicles_a"), SubResource("purple_b"), SubResource("purple_icicles_b"), SubResource("purple_small"), SubResource("purple_small_icicles"), SubResource("brown_big")])
+small_textures = Array[Texture2D]([SubResource("purple_tiny_a"), SubResource("purple_tiny_b"), SubResource("purple_tiny_c"), SubResource("brown_medium"), SubResource("brown_small"), SubResource("brown_tiny")])
+accent_textures = Array[Texture2D]([SubResource("glow_plant"), SubResource("glow_sprout")])
+accent_chance = 0.12
+big_per_cell = 0.2
+rocks_per_cell = 0.35
+smalls_per_cell = 0.6
+spacing = 0.7
+message_key = "gate.exit_overgrown"
+message_fallback = "Schody zarosła grzybnia. Najpierw pokonaj strażnika tej mapy."
+collapse_sound = "res://assets/audio/sfx/Helton Yan's Pixel Combat - Single Files/DSGNImpt_EXPLOSION-Magically_HY_PC-002.wav"
+collapse_style = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1734502402]
+shape = SubResource("body_shape")
+
+[node name="Warn" type="Area2D" parent="." unique_id=1734502403]
+collision_layer = 0
+collision_mask = 1
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Warn" unique_id=1734502404]
+shape = SubResource("warn_shape")
+
+[node name="Rocks" type="Node2D" parent="." unique_id=1734502405]
+y_sort_enabled = true
+
+[node name="Dust" type="CPUParticles2D" parent="." unique_id=1734502406]
+z_index = 5
+emitting = false
+amount = 40
+lifetime = 1.2
+one_shot = true
+explosiveness = 0.6
+emission_shape = 3
+emission_rect_extents = Vector2(24, 24)
+direction = Vector2(0, -1)
+spread = 60.0
+gravity = Vector2(0, -6)
+initial_velocity_min = 6.0
+initial_velocity_max = 16.0
+damping_min = 4.0
+damping_max = 8.0
+scale_amount_min = 1.5
+scale_amount_max = 3.0
+color_ramp = SubResource("spore_gradient")

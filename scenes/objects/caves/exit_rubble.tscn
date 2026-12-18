@@ -1,0 +1,150 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://modules/quiz_rpg/scripts/world/exit_rubble.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://b2ucl3g1v68o8" path="res://assets/pixel_crawler/packs/free_pack_2.11/Pixel Crawler - Free Pack/Environment/Props/Static/Rocks.png" id="2_rocks"]
+[ext_resource type="Texture2D" uid="uid://07y6clqgwkss" path="res://assets/pixel_crawler/environments/cave/Assets/Tiles.png" id="3_cave"]
+
+[sub_resource type="AtlasTexture" id="big_light"]
+atlas = ExtResource("2_rocks")
+region = Rect2(35, 19, 26, 27)
+
+[sub_resource type="AtlasTexture" id="big_dark"]
+atlas = ExtResource("2_rocks")
+region = Rect2(35, 115, 26, 27)
+
+[sub_resource type="AtlasTexture" id="cave_cracked"]
+atlas = ExtResource("3_cave")
+region = Rect2(208, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="mid_light_a"]
+atlas = ExtResource("2_rocks")
+region = Rect2(80, 17, 16, 14)
+
+[sub_resource type="AtlasTexture" id="mid_light_b"]
+atlas = ExtResource("2_rocks")
+region = Rect2(65, 19, 14, 11)
+
+[sub_resource type="AtlasTexture" id="mid_light_c"]
+atlas = ExtResource("2_rocks")
+region = Rect2(48, 51, 15, 10)
+
+[sub_resource type="AtlasTexture" id="mid_dark_a"]
+atlas = ExtResource("2_rocks")
+region = Rect2(80, 113, 16, 14)
+
+[sub_resource type="AtlasTexture" id="mid_dark_b"]
+atlas = ExtResource("2_rocks")
+region = Rect2(65, 115, 14, 11)
+
+[sub_resource type="AtlasTexture" id="mid_dark_c"]
+atlas = ExtResource("2_rocks")
+region = Rect2(48, 147, 15, 10)
+
+[sub_resource type="AtlasTexture" id="mid_dark_d"]
+atlas = ExtResource("2_rocks")
+region = Rect2(81, 164, 11, 9)
+
+[sub_resource type="AtlasTexture" id="cave_medium"]
+atlas = ExtResource("3_cave")
+region = Rect2(194, 67, 12, 8)
+
+[sub_resource type="AtlasTexture" id="small_light_a"]
+atlas = ExtResource("2_rocks")
+region = Rect2(35, 53, 10, 7)
+
+[sub_resource type="AtlasTexture" id="small_light_b"]
+atlas = ExtResource("2_rocks")
+region = Rect2(69, 54, 7, 6)
+
+[sub_resource type="AtlasTexture" id="small_light_c"]
+atlas = ExtResource("2_rocks")
+region = Rect2(68, 69, 8, 7)
+
+[sub_resource type="AtlasTexture" id="small_dark_a"]
+atlas = ExtResource("2_rocks")
+region = Rect2(35, 149, 10, 7)
+
+[sub_resource type="AtlasTexture" id="small_dark_b"]
+atlas = ExtResource("2_rocks")
+region = Rect2(85, 150, 8, 6)
+
+[sub_resource type="AtlasTexture" id="small_dark_c"]
+atlas = ExtResource("2_rocks")
+region = Rect2(68, 165, 8, 7)
+
+[sub_resource type="AtlasTexture" id="small_dark_d"]
+atlas = ExtResource("2_rocks")
+region = Rect2(52, 166, 7, 5)
+
+[sub_resource type="AtlasTexture" id="cave_small"]
+atlas = ExtResource("3_cave")
+region = Rect2(196, 52, 7, 6)
+
+[sub_resource type="AtlasTexture" id="grey_big"]
+atlas = ExtResource("2_rocks")
+region = Rect2(131, 19, 26, 27)
+
+[sub_resource type="AtlasTexture" id="grey_mid"]
+atlas = ExtResource("2_rocks")
+region = Rect2(176, 17, 16, 14)
+
+[sub_resource type="AtlasTexture" id="grey_small"]
+atlas = ExtResource("2_rocks")
+region = Rect2(144, 51, 15, 10)
+
+[sub_resource type="AtlasTexture" id="cave_boulder"]
+atlas = ExtResource("3_cave")
+region = Rect2(192, 80, 16, 16)
+
+[sub_resource type="RectangleShape2D" id="body_shape"]
+size = Vector2(48, 48)
+
+[sub_resource type="RectangleShape2D" id="warn_shape"]
+size = Vector2(72, 72)
+
+[sub_resource type="Gradient" id="dust_gradient"]
+offsets = PackedFloat32Array(0, 0.25, 1)
+colors = PackedColorArray(0.55, 0.43, 0.3, 0, 0.55, 0.43, 0.3, 0.75, 0.45, 0.36, 0.26, 0)
+
+[node name="ExitRubble" type="StaticBody2D" unique_id=1734502391]
+y_sort_enabled = true
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("1_script")
+rock_textures = Array[Texture2D]([SubResource("big_light"), SubResource("big_dark"), SubResource("cave_cracked"), SubResource("mid_light_a"), SubResource("mid_light_b"), SubResource("mid_light_c"), SubResource("mid_dark_a"), SubResource("mid_dark_b"), SubResource("mid_dark_c"), SubResource("mid_dark_d"), SubResource("cave_medium")])
+small_textures = Array[Texture2D]([SubResource("small_light_a"), SubResource("small_light_b"), SubResource("small_light_c"), SubResource("small_dark_a"), SubResource("small_dark_b"), SubResource("small_dark_c"), SubResource("small_dark_d"), SubResource("cave_small")])
+accent_textures = Array[Texture2D]([SubResource("grey_big"), SubResource("grey_mid"), SubResource("grey_small"), SubResource("cave_boulder")])
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1734502392]
+shape = SubResource("body_shape")
+
+[node name="Warn" type="Area2D" parent="." unique_id=1734502393]
+collision_layer = 0
+collision_mask = 1
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Warn" unique_id=1734502394]
+shape = SubResource("warn_shape")
+
+[node name="Rocks" type="Node2D" parent="." unique_id=1734502395]
+y_sort_enabled = true
+
+[node name="Dust" type="CPUParticles2D" parent="." unique_id=1734502396]
+z_index = 5
+emitting = false
+amount = 48
+lifetime = 0.9
+one_shot = true
+explosiveness = 0.75
+emission_shape = 3
+emission_rect_extents = Vector2(24, 24)
+direction = Vector2(0, -1)
+spread = 180.0
+gravity = Vector2(0, 18)
+initial_velocity_min = 8.0
+initial_velocity_max = 26.0
+damping_min = 10.0
+damping_max = 20.0
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+color_ramp = SubResource("dust_gradient")

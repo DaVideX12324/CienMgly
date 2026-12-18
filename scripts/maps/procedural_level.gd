@@ -76,6 +76,7 @@ var _chest_tier: int = 1  # companion-JSON "chest_tier" (1..4): trudność quizu
 var _niche_content: Dictionary = {}  # companion-JSON "niche_content": wagi, tier i łup zawartości nisz out (NicheContentPlanner)
 var _treasure: Dictionary = {}  # companion-JSON "treasure": skarb (TreasurePlanner) — skrzynie (tier, łup) albo relikwia
 var _exit_locked := false  # wyjście zamknięte do pokonania bossa (_refresh_exit_gate)
+var _exit_blocker: Node2D = null  # gruz / grzyby na schodach zamkniętego wyjścia ("boss": {"exit_rubble": [...]})
 var _boss_cfg: Dictionary = {}  # companion-JSON "boss": story_id, counts_toward_device, locks_exit bossów mapy
 var music_track := ""  # companion-JSON "music" (_music_from_config)
 var _exit_ends_game := false  # companion-JSON "exit_ends_game": wyjście pokazuje ekran końca zamiast następnej mapy
@@ -1202,6 +1203,45 @@ func _refresh_exit_gate(leaving: Node = null) -> void:
 	for node in get_tree().get_nodes_in_group(MapGeneratorBaseScript.EXIT_PORTAL_GROUP):
 		if is_ancestor_of(node):
 			node.set("light_on", not _exit_locked)
+	_refresh_exit_blocker()
+
+
+## Schody wyjścia zasypane (companion-JSON "boss": {"exit_rubble": [sceny]}, wariant losowany z położenia schodów —
+## ten sam przy każdym wejściu): stoi, dopóki wyjście zamknięte; po pokonaniu strażnika się rozsypuje (collapse).
+## Tylko wyjście ze schodami we wnęce (alcove_stairs) — drabina ścieków ma zgaszone światło.
+func _refresh_exit_blocker() -> void:
+	if not _exit_locked:
+		if is_instance_valid(_exit_blocker):
+			_exit_blocker.call("collapse")
+		_exit_blocker = null
+		return
+	if is_instance_valid(_exit_blocker) or last_result == null:
+		return
+	var scenes: Array = _boss_cfg.get("exit_rubble", [])
+	var stairs := _exit_stairs()
+	if scenes.is_empty() or stairs.is_empty():
+		return
+	var rect: Rect2i = stairs["rect"]
+	var dir := str(stairs.get("dir", "N"))
+	if dir == "E" or dir == "W":
+		rect.size.y -= 1  # E / W: dolny rząd grafiki schodów chowa się pod ścianą — gruz tylko na stopniach
+	var variant_seed := hash([level_path, rect])
+	var scene := load(QuizRpgPaths.path(str(scenes[posmod(variant_seed, scenes.size())]))) as PackedScene
+	var objects := get_node_or_null("Objects")
+	if scene == null or objects == null:
+		return
+	_exit_blocker = scene.instantiate() as Node2D
+	objects.add_child(_exit_blocker)
+	const CELL := 16
+	_exit_blocker.call("setup", Rect2(Vector2(rect.position * CELL), Vector2(rect.size * CELL)), dir, variant_seed)
+
+
+## Schody wyjścia z wyniku generatora (portal_stairs z entrance = false) albo {}.
+func _exit_stairs() -> Dictionary:
+	for stairs: Dictionary in last_result.get("portal_stairs"):
+		if stairs.has("entrance") and not bool(stairs["entrance"]):
+			return stairs
+	return {}
 
 
 func _try_exit(on_exit: Callable) -> void:

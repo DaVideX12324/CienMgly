@@ -659,6 +659,7 @@
   "gate.tutorial_locked": "Padlocked. Defeat the glade's guardian first.",
   "gate.sewer_locked": "The grate won't budge. Defeat the Bat Matriarch in the caves first.",
   "gate.exit_locked": "The way is blocked. Defeat this map's guardian first.",
+  "gate.exit_overgrown": "Fungus has overgrown the stairs. Defeat this map's guardian first.",
   "prompt.no_key": "No key",
   "prompt.open": "Open",
   "prompt.open_key_lockpick": "Open (key / lockpick)",
