@@ -1221,10 +1221,15 @@ func _refresh_exit_blocker() -> void:
 	var stairs := _exit_stairs()
 	if scenes.is_empty() or stairs.is_empty():
 		return
+	const CELL := 16
 	var rect: Rect2i = stairs["rect"]
 	var dir := str(stairs.get("dir", "N"))
+	var visual_shift := Vector2.ZERO
 	if dir == "E" or dir == "W":
-		rect.size.y -= 1  # E / W: dolny rząd grafiki schodów chowa się pod ścianą — gruz tylko na stopniach
+		# E / W: kolizja na 3 rzędach stopni, po których chodzi gracz (dolny rząd grafiki chowa się pod ścianą);
+		# kamienie / grzyby kratkę niżej — tam, gdzie widać grafikę schodów.
+		rect.size.y -= 1
+		visual_shift = Vector2(0, CELL)
 	var variant_seed := hash([level_path, rect])
 	var scene := load(QuizRpgPaths.path(str(scenes[posmod(variant_seed, scenes.size())]))) as PackedScene
 	var objects := get_node_or_null("Objects")
@@ -1232,8 +1237,7 @@ func _refresh_exit_blocker() -> void:
 		return
 	_exit_blocker = scene.instantiate() as Node2D
 	objects.add_child(_exit_blocker)
-	const CELL := 16
-	_exit_blocker.call("setup", Rect2(Vector2(rect.position * CELL), Vector2(rect.size * CELL)), dir, variant_seed)
+	_exit_blocker.call("setup", Rect2(Vector2(rect.position * CELL), Vector2(rect.size * CELL)), dir, variant_seed, visual_shift)
 
 
 ## Schody wyjścia z wyniku generatora (portal_stairs z entrance = false) albo {}.

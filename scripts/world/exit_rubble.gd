@@ -48,9 +48,11 @@ func _ready() -> void:
 
 ## Układa gruz na prostokącie schodów (współrzędne rodzica, px). direction = "N" / "E" / "S" / "W" — w którą stronę
 ## prowadzą schody (osyp wysypuje się w przeciwną, do sali). seed_value — ten sam wygląd przy każdym wejściu.
-func setup(stairs_rect: Rect2, direction: String, seed_value: int) -> void:
+## visual_shift — przesunięcie samych elementów względem kolizji (schody W / E: grafika stopni kratkę niżej).
+func setup(stairs_rect: Rect2, direction: String, seed_value: int, visual_shift := Vector2.ZERO) -> void:
 	position = stairs_rect.get_center()
-	var local_rect := Rect2(-stairs_rect.size / 2.0, stairs_rect.size)
+	var local_rect := Rect2(-stairs_rect.size / 2.0 + visual_shift, stairs_rect.size)
+	_dust.position = visual_shift
 	var toward_room: Vector2 = -DIRECTIONS.get(direction, Vector2(0, -1))
 
 	var body_shape := RectangleShape2D.new()
