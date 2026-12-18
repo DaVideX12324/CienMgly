@@ -563,7 +563,6 @@ text = "Ucieknij"
 alignment = 0
 
 [node name="ExitBtn" type="Button" parent="Root/BattleWindow/WindowMargin/VBox/ContentRow/PartyCommandPanel/CommandMargin/CommandVBox/ActionPanel/PrimaryMenu" unique_id=1526698013]
-visible = false
 custom_minimum_size = Vector2(0, 36)
 layout_mode = 2
 theme_type_variation = &"QuizMenuItem"

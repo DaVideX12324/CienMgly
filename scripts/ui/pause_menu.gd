@@ -111,6 +111,9 @@ var _formation_pick: int = -1   # szyk: pierwsza wybrana postać (-1 = jeszcze n
 var _state_before_pause: int = -1
 var _opened_direct_exit: bool = false
 var _options_menu: CanvasLayer = null
+## Menu otwarte z walki: widoczne tylko wiersze COMBAT_MENU_ROWS (open_combat_menu).
+const COMBAT_MENU_ROWS: Array[String] = ["MenuRow5", "MenuRow6"]
+var _combat_limited := false
 
 
 func is_paused() -> bool:
@@ -129,6 +132,28 @@ func open_save_menu() -> void:
 	_mode = "save_slots"
 	_save_slot_index = 0
 	_show_save_panel()
+
+
+## Menu z walki (przycisk „Wyjście” pod „Ucieknij”): tylko Opcje i Zakończ grę — przedmioty / umiejętności /
+## ekwipunek leczyłyby i zmieniały drużynę poza turą. Pełne menu wraca przy zamknięciu.
+func open_combat_menu() -> void:
+	_combat_limited = true
+	_menu_rows.clear()
+	for row: Control in _collect_rows(menu_list_vbox):
+		row.visible = String(row.name) in COMBAT_MENU_ROWS
+		if row.visible:
+			_menu_rows.append(row)
+	if not _paused:
+		_toggle_pause()
+
+
+func _end_combat_limited() -> void:
+	if not _combat_limited:
+		return
+	_combat_limited = false
+	_menu_rows = _collect_rows(menu_list_vbox)
+	for row: Control in _menu_rows:
+		row.visible = true
 
 
 func open_confirm_exit() -> void:
@@ -332,6 +357,7 @@ func _toggle_pause() -> void:
 	else:
 		if _options_menu != null and is_instance_valid(_options_menu) and _options_menu.visible:
 			_options_menu.visible = false
+		_end_combat_limited()
 		var in_combat: bool = _is_in_combat()
 		if in_combat:
 			get_tree().paused = true

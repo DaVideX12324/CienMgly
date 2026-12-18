@@ -22,6 +22,7 @@ w repo hosta (Artefakt Wiedzy). Plany są w roadmapie / zakresie inżynierki, ni
 - Miasto: skrzynie z łupem.
 - Ekonomia: wrogowie dają o połowę mniej dukatów (bossowie ×4 zamiast ×6).
 - Umiejętności bossów ×0,7 (było ×0,6); bossowie sekretnych pokoi na lv 7 (było 9).
+- Walka: wraca „Wyjście” pod „Ucieknij” — menu tylko z Opcjami i Zakończ grę (bez przedmiotów / umiejętności / ekwipunku, więc bez leczenia poza turą); czas pytania stoi, gdy menu jest otwarte.
 
 ### Naprawiono
 - Walka: w trybie pytań w oknie (popup) brakowało treści pytania i paska czasu.
