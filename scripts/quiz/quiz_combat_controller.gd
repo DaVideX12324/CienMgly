@@ -1390,6 +1390,7 @@ func _scan_enemy(enemy_index: int) -> void:
 	_selected_skill_data.clear()
 	_hide_target_panel()
 	phase = Phase.ACTION_SELECT
+	_refresh_enemy_slot_highlight()  # znacznik celu nad wrogiem znika razem z listą celów
 	_refresh_stats_panel()
 	action_panel.visible = true
 	_show_action_menu()
@@ -1401,6 +1402,7 @@ func _cancel_target_selection() -> void:
 	_selected_skill_data.clear()
 	_hide_target_panel()
 	phase = Phase.ACTION_SELECT
+	_refresh_enemy_slot_highlight()  # znacznik celu nad wrogiem znika razem z listą celów
 	_refresh_stats_panel()
 	action_panel.visible = true
 	_show_action_menu()
