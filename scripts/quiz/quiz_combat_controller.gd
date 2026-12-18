@@ -100,6 +100,9 @@ var chosen_action: Action = Action.ATTACK
 var enemy: Node2D
 var player: Node2D
 var quiz_id := ""
+## Klucz trudności (DifficultyManager): wróg czyta przedział pytań spod quiz_category (enemy_base.start_combat),
+## więc odpowiedzi z walki zapisują się pod tym samym kluczem — jak w zagadkach.
+var quiz_category := "ogolne"
 var _diff_range := Vector2i(1, 3)
 var _question_count := 1
 var _encounter_size_range := Vector2i(1, 1)
@@ -266,6 +269,8 @@ func setup(
 	_joined = p_joined.duplicate()
 	player = p_player
 	quiz_id = p_quiz_id
+	var category: Variant = p_enemy.get("quiz_category")
+	quiz_category = str(category) if category != null and str(category) != "" else "ogolne"
 	_diff_range = diff_range
 	_question_count = question_count
 	_encounter_size_range = encounter_size_range
@@ -1819,7 +1824,6 @@ func _on_quiz_answered(result: Dictionary, submitted_answer: Dictionary) -> void
 			audio.play_sfx_by_name("correct")
 		else:
 			audio.play_sfx_by_name("wrong")
-	var category := quiz_id
 	if _ps:
 		if correct:
 			_bonus_xp_reward += _ps.on_correct_answer(false)  # XP za odpowiedź tylko po wygranej
@@ -1827,7 +1831,7 @@ func _on_quiz_answered(result: Dictionary, submitted_answer: Dictionary) -> void
 		else:
 			_ps.on_wrong_answer()
 	if _dm:
-		_dm.record_answer(category, correct)
+		_dm.record_answer(quiz_category, correct)
 	_show_quiz_feedback(result, submitted_answer)
 	# Opcje modułu: czekanie na Enter / klik (po złej / każdej odpowiedzi) albo pauza, dłuższa z wyjaśnieniem.
 	await _quiz_panel_controller.wait_after_feedback(get_tree(), 1.2)

@@ -26,6 +26,7 @@ w repo hosta (Artefakt Wiedzy). Plany są w roadmapie / zakresie inżynierki, ni
 - Walka: wraca „Wyjście” pod „Ucieknij” — menu tylko z Opcjami i Zakończ grę (bez przedmiotów / umiejętności / ekwipunku, więc bez leczenia poza turą); czas pytania stoi, gdy menu jest otwarte.
 
 ### Naprawiono
+- Trudność pytań: walka zapisuje odpowiedzi pod kategorią wroga (`quiz_category`), z której czyta przedział trudności — wcześniej pod `quiz_id`, zgodne tylko dzięki tym samym wartościom w danych wrogów (bazowy `enemy.tscn` miał je różne).
 - Zagadka: długie wyjaśnienie przy dużej skali UI wypychało okno poza ekran — okno się poszerza, a gdy i tak brakuje miejsca, wyjaśnienie się przewija.
 - Walka: w trybie pytań w oknie (popup) brakowało treści pytania i paska czasu.
 - Edytor pytań: liczba pytań odmieniana („2 pytania” zamiast „2 pytań”), błąd JSON przy imporcie podaje linię od 1 (było „linia 0”).
