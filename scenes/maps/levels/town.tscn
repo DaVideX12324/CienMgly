@@ -68,7 +68,7 @@
 [ext_resource type="PackedScene" path="res://modules/quiz_rpg/scenes/npc/npc.tscn" id="93_xmuhc"]
 [ext_resource type="PackedScene" uid="uid://dmvq6201lj0e6" path="res://modules/quiz_rpg/scenes/objects/buildings/dom_kuznia.tscn" id="b_2"]
 [ext_resource type="PackedScene" uid="uid://bminfuqusn0u4" path="res://modules/quiz_rpg/scenes/objects/buildings/dom_fancy.tscn" id="b_3"]
-[ext_resource type="PackedScene" uid="uid://djriv8kl2s3um" path="res://modules/quiz_rpg/scenes/objects/buildings/dom_sredni.tscn" id="b_4"]
+[ext_resource type="PackedScene" uid="uid://v3lbl6pkgkod" path="res://modules/quiz_rpg/scenes/objects/buildings/dom_sredni_gont.tscn" id="b_4"]
 [ext_resource type="PackedScene" uid="uid://dxpco76qsuxxj" path="res://modules/quiz_rpg/scenes/objects/buildings/dom_wysoki.tscn" id="b_6"]
 [ext_resource type="PackedScene" uid="uid://biggnd8w2l4ro" path="res://modules/quiz_rpg/scenes/objects/sewer_grate.tscn" id="grate_scene"]
 [ext_resource type="Script" uid="uid://6lqqncf8ddfy" path="res://modules/quiz_rpg/scripts/maps/handmade_level.gd" id="h_level"]
