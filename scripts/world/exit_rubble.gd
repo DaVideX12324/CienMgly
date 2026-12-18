@@ -48,11 +48,16 @@ func _ready() -> void:
 
 ## Układa gruz na prostokącie schodów (współrzędne rodzica, px). direction = "N" / "E" / "S" / "W" — w którą stronę
 ## prowadzą schody (osyp wysypuje się w przeciwną, do sali). seed_value — ten sam wygląd przy każdym wejściu.
-## visual_shift — przesunięcie samych elementów względem kolizji (schody W / E: grafika stopni kratkę niżej).
-func setup(stairs_rect: Rect2, direction: String, seed_value: int, visual_shift := Vector2.ZERO) -> void:
+## visual_rect — gdzie leżą kamienie / grzyby, jeśli inaczej niż kolizja (schody W / E: cała grafika stopni,
+## kolizja tylko na rzędach, po których chodzi gracz); pusty = stairs_rect.
+func setup(stairs_rect: Rect2, direction: String, seed_value: int, visual_rect := Rect2()) -> void:
 	position = stairs_rect.get_center()
-	var local_rect := Rect2(-stairs_rect.size / 2.0 + visual_shift, stairs_rect.size)
-	_dust.position = visual_shift
+	if visual_rect.has_area():
+		visual_rect.position -= position
+	else:
+		visual_rect = Rect2(-stairs_rect.size / 2.0, stairs_rect.size)
+	var local_rect := visual_rect
+	_dust.position = local_rect.get_center()
 	var toward_room: Vector2 = -DIRECTIONS.get(direction, Vector2(0, -1))
 
 	var body_shape := RectangleShape2D.new()
@@ -65,7 +70,7 @@ func setup(stairs_rect: Rect2, direction: String, seed_value: int, visual_shift 
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed_value
 	_placed.clear()
-	var cells := stairs_rect.size.x * stairs_rect.size.y / 256.0
+	var cells := local_rect.size.x * local_rect.size.y / 256.0
 	var big_count := maxi(2, roundi(cells * big_per_cell))
 	var rock_count := maxi(2, roundi(cells * rocks_per_cell))
 	var small_count := maxi(3, roundi(cells * smalls_per_cell))
@@ -80,7 +85,7 @@ func setup(stairs_rect: Rect2, direction: String, seed_value: int, visual_shift 
 	var spill_rect := _spill_rect(local_rect, toward_room)
 	for i in range(maxi(3, small_count / 2)):
 		_place(_pick_small(rng), spill_rect, rng, spacing * 0.7)
-	_dust.emission_rect_extents = stairs_rect.size / 2.0
+	_dust.emission_rect_extents = local_rect.size / 2.0
 
 
 ## Stawia element w losowym punkcie prostokąta, z odstępem od już postawionych (kilka prób; brak miejsca — pomija).
