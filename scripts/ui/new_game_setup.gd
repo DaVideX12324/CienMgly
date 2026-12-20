@@ -15,11 +15,16 @@ const DIFFICULTIES := [
 	["hard", "setup.diff.hard", "Trudny", "setup.diff.hard_desc", "Silniejsi przeciwnicy — każda pomyłka boli."],
 ]
 const SPEEDS := [["1", "setup.speed.1", "Normalne"], ["1.5", "setup.speed.15", "Szybkie (×1,5)"], ["2", "setup.speed.2", "Bardzo szybkie (×2)"]]
+## Rozmiar map proceduralnych: id -> [klucz i18n, zapas]. Wymiary dla każdej mapy są w jej JSON-ie
+## (generation.size_presets). Wybór trafia do zapisu gry (LevelStateManager.map_size) i potem się nie zmienia;
+## w ustawieniach zostaje tylko jako domyślny wybór przy następnej nowej grze.
+const MAP_SIZES := [["small", "setup.map_size.small", "Małe"], ["normal", "setup.map_size.normal", "Średnie"], ["large", "setup.map_size.large", "Duże"]]
 
 @onready var _difficulty: OptionButton = %Difficulty
 @onready var _encounters: CheckButton = %Encounters
 @onready var _speed: OptionButton = %Speed
 @onready var _quizless: CheckButton = %Quizless
+@onready var _map_size: OptionButton = %MapSize
 @onready var _description: Label = %Description
 @onready var _start: Button = %StartButton
 @onready var _back: Button = %BackButton
@@ -31,7 +36,7 @@ func _ready() -> void:
 	_difficulty.item_selected.connect(func(_i: int) -> void: _refresh_description())
 	_start.text = QuizRpgI18n.t("setup.start", _start.text)
 	_back.text = QuizRpgI18n.t("setup.back", _back.text)
-	for path: String in ["Prompt", "Grid/DifficultyLabel", "Grid/EncountersLabel", "Grid/SpeedLabel", "Grid/QuizlessLabel", "Hint"]:
+	for path: String in ["Prompt", "Grid/DifficultyLabel", "Grid/EncountersLabel", "Grid/SpeedLabel", "Grid/QuizlessLabel", "Grid/MapSizeLabel", "Hint"]:
 		var l := get_node(path) as Label
 		l.text = QuizRpgI18n.t("setup." + path.get_file().to_snake_case(), l.text)
 
@@ -56,6 +61,11 @@ func open() -> void:
 	_speed.select(maxi(SPEEDS.map(func(sp: Array) -> String: return sp[0]).find(speed), 0))
 	_encounters.button_pressed = (str(s.get_module(MODULE_ID, "random_encounters", "on")) if s else "on") != "off"
 	_quizless.button_pressed = bool(s.is_quizless_mode_enabled()) if s else false
+	_map_size.clear()
+	for size: Array in MAP_SIZES:
+		_map_size.add_item(QuizRpgI18n.t(size[1], size[2]))
+	var map_size := str(s.get_module(MODULE_ID, "map_size", "normal")) if s else "normal"
+	_map_size.select(maxi(MAP_SIZES.map(func(size: Array) -> String: return size[0]).find(map_size), 0))
 	_refresh_description()
 	visible = true
 	_start.grab_focus.call_deferred()
@@ -73,6 +83,7 @@ func _on_start() -> void:
 		s.set_module(MODULE_ID, "battle_speed", SPEEDS[maxi(_speed.selected, 0)][0], false)
 		s.set_module(MODULE_ID, "random_encounters", "on" if _encounters.button_pressed else "off", false)
 		s.set_quizless_mode_enabled(_quizless.button_pressed, false)
+		s.set_module(MODULE_ID, "map_size", MAP_SIZES[maxi(_map_size.selected, 0)][0], false)
 		s.save_settings()
 	confirmed.emit()
 

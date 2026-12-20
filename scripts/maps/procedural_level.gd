@@ -56,8 +56,9 @@ const LOCATION_NAMES := {
 @export var map_seed: int = 0
 ## Nadpisania GenerationFlags (nazwa flagi -> wartość) ponad companion-JSON — ustawia eksplorator map.
 var flag_overrides: Dictionary = {}
-@export var map_width: int = 160
-@export var map_height: int = 160
+## Jawny rozmiar mapy (> 0, np. eksplorator map). 0 = z JSON-a mapy, patrz _map_size.
+@export var map_width: int = 0
+@export var map_height: int = 0
 @export var custom_tileset: TileSet = null
 @export var enemy_scenes: Array[PackedScene] = []
 ## Pula do spawn_entities (indeks = tier - 1): enemy_scenes z edytora albo domyślna pula typu poziomu,
@@ -717,8 +718,9 @@ func _prepare_job(seed_val: int) -> GenJob:
 	if actual_seed <= 0:
 		actual_seed = int(randi() % 1000000) + 1
 
-	var gen_width: int = map_width if map_width > 0 else (cfg.gen_int("width", 160) if cfg != null else 160)
-	var gen_height: int = map_height if map_height > 0 else (cfg.gen_int("height", 160) if cfg != null else 160)
+	var gen_size := _map_size(cfg, lsm)
+	var gen_width: int = gen_size.x
+	var gen_height: int = gen_size.y
 
 	# Flagi generacji z JSON (wspólne dla topologii i tilingu). Brak JSON => null => domyślne.
 	var cave_flags = cfg.build_flags() if cfg != null else null
@@ -1306,6 +1308,31 @@ func _find_level_manager() -> Node:
 		if module_root is Node:
 			return (module_root as Node).find_child("level_manager", true, false)
 	return null
+
+
+## Rozmiar mapy (w kratkach). Kolejność:
+## 1. jawny map_width / map_height ze sceny albo eksploratora map (> 0),
+## 2. generation.size_presets[rozmiar map zapisu] z JSON-a mapy, np. {"small": [120, 120], "normal": [140, 140], ...},
+## 3. generation.width / height (stare zapisy bez rozmiaru map i mapy bez tabeli),
+## 4. 160 x 160.
+func _map_size(cfg, lsm) -> Vector2i:
+	if map_width > 0 and map_height > 0:
+		return Vector2i(map_width, map_height)
+	if cfg == null:
+		return Vector2i(160, 160)
+	var size := Vector2i(cfg.gen_int("width", 160), cfg.gen_int("height", 160))
+	var preset_name := ""
+	if lsm != null:
+		preset_name = str(lsm.get("map_size"))
+	var presets: Variant = cfg.generation().get("size_presets")
+	if preset_name.is_empty() or not (presets is Dictionary):
+		return size
+	var entry: Variant = (presets as Dictionary).get(preset_name)
+	if entry is Array and (entry as Array).size() == 2:
+		size = Vector2i(int(entry[0]), int(entry[1]))
+	else:
+		push_warning("[ProceduralLevel] brak rozmiaru '%s' w generation.size_presets" % preset_name)
+	return size
 
 
 ## Klucz poziomu do zapisu seeda/stanu: level_path (z argumentem mapy) albo scene_file_path — ustawione już w _ready

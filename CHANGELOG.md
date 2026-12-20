@@ -10,6 +10,7 @@ w repo hosta (Artefakt Wiedzy). Plany są w roadmapie / zakresie inżynierki, ni
 - Wyjaśnienia pytań: po odpowiedzi w walce i w zagadkach pytanie może pokazać krótkie „Wyjaśnienie: …” (pole `explanation` w zestawie, edytowalne w edytorze pytań).
 - Opcje modułu „Wyjaśnienia pytań” (po złej odpowiedzi / zawsze / nigdy) i „Czekanie po odpowiedzi (Enter / klik)” (po złej odpowiedzi / po każdej / nie czekaj). Bez czekania pauza z wyjaśnieniem jest dłuższa, wg długości tekstu (do 8 s).
 - Jaskinie: schody wyjścia są zawalone kamieniami albo zarośnięte grzybami, dopóki żyje strażnik mapy. Przy podejściu komunikat, po pokonaniu strażnika kamienie się osypują / grzyby więdną.
+- Nowa gra: wybór „Rozmiar map” (Małe / Średnie / Duże), zapisywany w zapisie gry i stały do jego końca. Rozmiary dla każdej mapy w JSON-ie (`generation.size_presets`): ścieki 120 / 140 / 160, jaskinia 130 / 160 / 180, krypty bez zmian (56). Domyślnie Średnie, więc ścieki w nowej grze są mniejsze niż dotąd (160 → 140). Stare zapisy zostają przy dotychczasowych rozmiarach.
 
 ### Zmieniono
 - Szybszy początek: awans na niskich poziomach wymaga mniej XP (×0,5 na lv 1, pełne od lv 20); XP za wrogów ×1,5.
@@ -27,6 +28,7 @@ w repo hosta (Artefakt Wiedzy). Plany są w roadmapie / zakresie inżynierki, ni
 - Walka: wraca „Wyjście” pod „Ucieknij” — menu tylko z Opcjami i Zakończ grę (bez przedmiotów / umiejętności / ekwipunku, więc bez leczenia poza turą); czas pytania stoi, gdy menu jest otwarte.
 
 ### Naprawiono
+- Rozmiar map: scena poziomu (`map_width` / `map_height`, domyślnie 160) zasłaniała rozmiar z JSON-a mapy — ścieki miały 160 × 160 mimo 200 w `sewer.json`. Teraz domyślnie 0 = rozmiar z JSON-a.
 - Trudność pytań: walka zapisuje odpowiedzi pod kategorią wroga (`quiz_category`), z której czyta przedział trudności — wcześniej pod `quiz_id`, zgodne tylko dzięki tym samym wartościom w danych wrogów (bazowy `enemy.tscn` miał je różne).
 - Zagadka: długie wyjaśnienie przy dużej skali UI wypychało okno poza ekran — okno się poszerza, a gdy i tak brakuje miejsca, wyjaśnienie się przewija.
 - Walka: w trybie pytań w oknie (popup) brakowało treści pytania i paska czasu.

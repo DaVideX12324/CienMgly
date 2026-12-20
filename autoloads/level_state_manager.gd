@@ -16,6 +16,12 @@ var level_states: Dictionary = {}
 ## liczy z niego własny seed (get_level_seed) — cały świat zapisu wynika z jednej liczby. 0 = jeszcze brak.
 var world_seed: int = 0
 
+## Rozmiar map proceduralnych zapisu: "small" / "normal" / "large" (klucz w generation.size_presets JSON-a mapy).
+## Wybierany na ekranie nowej gry (NewGameSetup -> ustawienie modułu "map_size") i stały dla zapisu, jak seed.
+## Pusty = stary zapis sprzed presetów: mapy biorą generation.width/height, więc ich rozmiar się nie zmienia.
+const MAP_SIZE_DEFAULT := "normal"
+var map_size: String = MAP_SIZE_DEFAULT
+
 ## Spójna trasa map (scripts/maps/map_links.gd): nazwa sceny -> {in, allow, pos, out}. Per-save, czyszczona z mapami.
 var map_links: Dictionary = {}
 
@@ -421,6 +427,7 @@ func serialize() -> Dictionary:
 	return {
 		"levels": level_states.duplicate(true),
 		"world_seed": world_seed,
+		"map_size": map_size,
 		"map_links": map_links.duplicate(true),
 		"device_progress": _device_progress.duplicate(true),
 		"device_total_bosses": device_total_bosses,
@@ -432,6 +439,7 @@ func deserialize(data: Dictionary) -> void:
 	if data.has("levels"):
 		level_states = (data.get("levels", {}) as Dictionary).duplicate(true)
 		world_seed = int(data.get("world_seed", 0))  # stary zapis bez seeda zapisu -> nowy przy pierwszej mapie
+		map_size = str(data.get("map_size", ""))  # stary zapis bez rozmiaru map -> rozmiary sprzed presetów
 		map_links = (data.get("map_links", {}) as Dictionary).duplicate(true)  # stary zapis: trasa od następnej nowej mapy
 		_device_progress = (data.get("device_progress", {}) as Dictionary).duplicate(true)
 		device_total_bosses = int(data.get("device_total_bosses", 0))
@@ -441,6 +449,7 @@ func deserialize(data: Dictionary) -> void:
 		# Stary format zapisu: cały dict to level_states.
 		level_states = data.duplicate(true)
 		world_seed = 0
+		map_size = ""
 		map_links = {}
 		_device_progress = {}
 		device_total_bosses = 0
@@ -462,6 +471,7 @@ func print_state(level_path: String = "") -> void:
 func reset() -> void:
 	level_states.clear()
 	world_seed = 0
+	map_size = _chosen_map_size()
 	map_links.clear()
 	_device_progress.clear()
 	device_total_bosses = 0
@@ -469,3 +479,11 @@ func reset() -> void:
 	_story_flags.clear()
 	print("[LevelStateManager] ✓ All states cleared")
 	device_progress_changed.emit(0, 0)
+
+
+## Rozmiar map wybrany na ekranie nowej gry (ustawienie modułu "map_size"); brak ustawień = MAP_SIZE_DEFAULT.
+func _chosen_map_size() -> String:
+	var settings := get_node_or_null("/root/SettingsService")
+	if settings == null:
+		return MAP_SIZE_DEFAULT
+	return str(settings.get_module("quiz_rpg", "map_size", MAP_SIZE_DEFAULT))
