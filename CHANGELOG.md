@@ -11,6 +11,7 @@ w repo hosta (Artefakt Wiedzy). Plany są w roadmapie / zakresie inżynierki, ni
 - Opcje modułu „Wyjaśnienia pytań” (po złej odpowiedzi / zawsze / nigdy) i „Czekanie po odpowiedzi (Enter / klik)” (po złej odpowiedzi / po każdej / nie czekaj). Bez czekania pauza z wyjaśnieniem jest dłuższa, wg długości tekstu (do 8 s).
 - Jaskinie: schody wyjścia są zawalone kamieniami albo zarośnięte grzybami, dopóki żyje strażnik mapy. Przy podejściu komunikat, po pokonaniu strażnika kamienie się osypują / grzyby więdną.
 - Nowa gra: wybór „Rozmiar map” (Małe / Średnie / Duże), zapisywany w zapisie gry i stały do jego końca. Rozmiary dla każdej mapy w JSON-ie (`generation.size_presets`): ścieki 120 / 140 / 160, jaskinia 130 / 160 / 180, krypty bez zmian (56). Domyślnie Średnie, więc ścieki w nowej grze są mniejsze niż dotąd (160 → 140). Stare zapisy zostają przy dotychczasowych rozmiarach.
+- Ścieki: ok. 1/3 mniej osobnych pokoi (`rooms_ratio` 2000 → 3000) i głębsze komnaty kompleksów przy kanałach (8–14 → 12–20 kratek).
 
 ### Zmieniono
 - Szybszy początek: awans na niskich poziomach wymaga mniej XP (×0,5 na lv 1, pełne od lv 20); XP za wrogów ×1,5.
