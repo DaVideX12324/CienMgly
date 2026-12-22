@@ -25,7 +25,21 @@
         },
         {
           "name": "Ikony przedmiotów",
-          "author": "Glionox, Kyrise"
+          "author": "Glionox"
+        },
+        {
+          "name": "Free 16x16 RPG Icon Pack",
+          "author": "Kyrise",
+          "license": "CC BY 4.0",
+          "url": "https://kyrise.itch.io/kyrises-free-16x16-rpg-icon-pack",
+          "note": "kostury i kieł Matki Nietoperzy"
+        },
+        {
+          "name": "Shiny RPG Potions 16x16",
+          "author": "Bonsaiheldin",
+          "license": "CC BY-SA 3.0",
+          "url": "https://opengameart.org/content/shiny-rpg-potions-16x16",
+          "note": "ikony mikstur, wycięte z arkusza"
         },
         {
           "name": "Basic Pixel Health bar and Scroll bar (Pixel UI pack 3)",

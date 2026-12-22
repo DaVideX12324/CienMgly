@@ -13,6 +13,9 @@ w repo hosta (Artefakt Wiedzy). Plany są w roadmapie / zakresie inżynierki, ni
 - Nowa gra: wybór „Rozmiar map” (Małe / Średnie / Duże), zapisywany w zapisie gry i stały do jego końca. Rozmiary dla każdej mapy w JSON-ie (`generation.size_presets`): ścieki 120 / 140 / 160, jaskinia 130 / 160 / 180, krypty bez zmian (56). Domyślnie Średnie, więc ścieki w nowej grze są mniejsze niż dotąd (160 → 140). Stare zapisy zostają przy dotychczasowych rozmiarach.
 - Ścieki: ok. 1/3 mniej osobnych pokoi (`rooms_ratio` 2000 → 3000) i głębsze komnaty kompleksów przy kanałach (8–14 → 12–20 kratek).
 
+### Poprawiono
+- Ekran „Autorzy”: dopisani autorzy i licencje ikon (Kyrise CC BY 4.0, Bonsaiheldin CC BY-SA 3.0).
+
 ### Zmieniono
 - Szybszy początek: awans na niskich poziomach wymaga mniej XP (×0,5 na lv 1, pełne od lv 20); XP za wrogów ×1,5.
 - Samouczek: boss-szlam zawsze daje czapkę, tunikę i laskę ucznia; zwykłe szlamy czasem czapkę / tunikę / miksturę.
